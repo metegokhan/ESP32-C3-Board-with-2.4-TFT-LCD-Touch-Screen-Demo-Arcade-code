@@ -10,7 +10,9 @@ Estardyn ESP32-C3 2.4" TFT Touch board üzerinde çalışan, dokunmatik menülü
 - 🧱 **Brick Breaker** — parmakla sürüklenen paddle, tuğla kırma, 3 can
 - 🎾 **Tenis** — Pong tarzı, üstte rakip, altta oyuncu, rally skoru
 - 🦖 **Dino Run** — zıplayarak kaktüslerden kaçma, artan hız
+- ➕ **Matematik** — 4 modlu (Toplama-Çıkarma, Çarpma-Bölme, 4 İşlem, 2 Bilinmeyenli Denklem) çoktan seçmeli dokunmatik matematik oyunu
 - 🎨 **Çizim** — 8 renkli palet, silgi ve temizle ile serbest çizim
+- ⏻ **Bekleme / Standby Modu** — Ana menüdeki güç butonu ile ekran ve arka aydınlatma kapanır, ESP32-C3 Light Sleep moduna geçer, ekrana dokunulduğunda uyanır.
 
 Tüm ekranlar arasında geçiş bir ana menüden yapılır; her oyunda yüksek skorlar cihazın flash hafızasında (NVS/`Preferences`) kalıcı olarak saklanır.
 
@@ -70,6 +72,7 @@ Arduino IDE kullanıyorsanız: **Tools > Board > ESP32C3 Dev Module**, **Tools >
 | `game_breaker.ino` | Brick Breaker |
 | `game_tennis.ino` | Tenis/Pong |
 | `game_dino.ino` | Dino Run |
+| `game_math.ino` | Dokunmatik Matematik Oyunu (4 mod, seviye, sure cubugu, can sistemi) |
 | `game_draw.ino` | Serbest çizim uygulaması |
 
 ## Ortak mimari

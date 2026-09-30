@@ -8,6 +8,7 @@
 #include <SPI.h>
 #include <Wire.h>
 #include <Preferences.h>
+#include <esp_sleep.h>
 
 // ---- Donanim pinleri ----
 #define TFT_CS   -1
@@ -31,7 +32,7 @@ Preferences prefs;
 #define RGB(r,g,b) tft.color565((r),(g),(b))
 
 // ---- Uygulama durumu ----
-enum AppState { STATE_MENU, STATE_MOLE, STATE_BREAKER, STATE_TENNIS, STATE_DINO, STATE_DRAW };
+enum AppState { STATE_MENU, STATE_MOLE, STATE_BREAKER, STATE_TENNIS, STATE_DINO, STATE_DRAW, STATE_MATH };
 AppState currentState = STATE_MENU;
 
 // ---- Ortak dokunma durumu ----
@@ -53,6 +54,7 @@ void drawHUDText(int x, int y, const char* label, int value, uint16_t color);
 // ---- menu.ino ----
 void drawMenu();
 void handleMenuTouch();
+void enterStandbyMode();
 
 // ---- game_mole.ino ----
 void moleInit();
@@ -73,6 +75,10 @@ void dinoUpdate();
 // ---- game_draw.ino ----
 void drawAppInit();
 void drawAppUpdate();
+
+// ---- game_math.ino ----
+void mathInit();
+void mathUpdate();
 
 void returnToMenu() {
   currentState = STATE_MENU;
@@ -115,5 +121,6 @@ void loop() {
     case STATE_TENNIS:  tennisUpdate();    break;
     case STATE_DINO:    dinoUpdate();      break;
     case STATE_DRAW:    drawAppUpdate();   break;
+    case STATE_MATH:    mathUpdate();      break;
   }
 }
